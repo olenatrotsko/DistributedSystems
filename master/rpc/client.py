@@ -16,9 +16,10 @@ class GRPCClient:
             self.channel
         )
 
-    def send_message(self, message: str):
+    def send_message(self, message_id: int, message: str):
         response = self.stub.SendMessage(
             communication_pb2.MessageRequest(
+                message_id=message_id,
                 message=message,
             )
         )

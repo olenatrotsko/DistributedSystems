@@ -16,19 +16,21 @@ class NodeService(communication_pb2_grpc.NodeServiceServicer):
         self.node = node
 
     def SendMessage(self, request, context):
+        message_id = request.message_id
         message = request.message
 
         try:
-            self.node.receive_message(message)
+            self.node.receive_message(message_id, message)
         except Exception as e:
-            logger.error(f"Node ({self.node_id}) failed to process the message: {message}. Error: {e}")
+            logger.error(f"Node ({self.node_id}) failed to process the message ID: {message_id}. Error: {e}")
             return communication_pb2.MessageResponse(
-                message=str(e),
+                message_id=message_id,
                 status=communication_pb2.STATUS_ERROR,
+                error=str(e),
             )
 
         return communication_pb2.MessageResponse(
-            message=message,
+            message_id=message_id,
             status=communication_pb2.STATUS_SUCCESS,
         )
 

@@ -24,19 +24,19 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19proto/communication.proto\x12\rcommunication\"!\n\x0eMessageRequest\x12\x0f\n\x07message\x18\x01 \x01(\t\"I\n\x0fMessageResponse\x12\x0f\n\x07message\x18\x01 \x01(\t\x12%\n\x06status\x18\x02 \x01(\x0e\x32\x15.communication.Status*.\n\x06Status\x12\x12\n\x0eSTATUS_SUCCESS\x10\x00\x12\x10\n\x0cSTATUS_ERROR\x10\x01\x32[\n\x0bNodeService\x12L\n\x0bSendMessage\x12\x1d.communication.MessageRequest\x1a\x1e.communication.MessageResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19proto/communication.proto\x12\rcommunication\"5\n\x0eMessageRequest\x12\x12\n\nmessage_id\x18\x01 \x01(\x05\x12\x0f\n\x07message\x18\x02 \x01(\t\"[\n\x0fMessageResponse\x12\x12\n\nmessage_id\x18\x01 \x01(\x05\x12%\n\x06status\x18\x02 \x01(\x0e\x32\x15.communication.Status\x12\r\n\x05\x65rror\x18\x03 \x01(\t*.\n\x06Status\x12\x12\n\x0eSTATUS_SUCCESS\x10\x00\x12\x10\n\x0cSTATUS_ERROR\x10\x01\x32[\n\x0bNodeService\x12L\n\x0bSendMessage\x12\x1d.communication.MessageRequest\x1a\x1e.communication.MessageResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'proto.communication_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_STATUS']._serialized_start=154
-  _globals['_STATUS']._serialized_end=200
+  _globals['_STATUS']._serialized_start=192
+  _globals['_STATUS']._serialized_end=238
   _globals['_MESSAGEREQUEST']._serialized_start=44
-  _globals['_MESSAGEREQUEST']._serialized_end=77
-  _globals['_MESSAGERESPONSE']._serialized_start=79
-  _globals['_MESSAGERESPONSE']._serialized_end=152
-  _globals['_NODESERVICE']._serialized_start=202
-  _globals['_NODESERVICE']._serialized_end=293
+  _globals['_MESSAGEREQUEST']._serialized_end=97
+  _globals['_MESSAGERESPONSE']._serialized_start=99
+  _globals['_MESSAGERESPONSE']._serialized_end=190
+  _globals['_NODESERVICE']._serialized_start=240
+  _globals['_NODESERVICE']._serialized_end=331
 # @@protoc_insertion_point(module_scope)

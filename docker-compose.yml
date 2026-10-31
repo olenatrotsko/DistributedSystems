@@ -24,6 +24,7 @@ services:
     restart: unless-stopped
     environment:
       NODE_ID: "secondary-1"
+      DELAY: 0
     networks:
       - app-network
 
@@ -37,6 +38,7 @@ services:
     restart: unless-stopped
     environment:
       NODE_ID: "secondary-2"
+      DELAY: 0
     networks:
       - app-network
 
