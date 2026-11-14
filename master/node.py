@@ -31,7 +31,7 @@ class MasterNode:
 
         message_id = self._new_id()
         self._storage.append(message_id, message)
-        logger.info(f"Message {message_id} stored locally (W={write_concern}): {message}")
+        logger.info(f"Message ID ({message_id}) stored locally (W={write_concern}): {message}")
 
         executor = ThreadPoolExecutor(max_workers=max(len(self._nodes), 1))
         try:
@@ -49,16 +49,16 @@ class MasterNode:
                 try:
                     ack = future.result()
                 except Exception:
-                    logger.exception(f"Message {message_id}: send raised")
+                    logger.exception(f"Message ID ({message_id}): send raised")
                     continue
 
                 if ack.status:
                     successful_acks += 1
                     if successful_acks >= required_acks:
-                        logger.info(f"Message {message_id}: W={write_concern} satisfied")
+                        logger.info(f"Message ID ({message_id}): W={write_concern} satisfied")
                         return True
 
-            logger.error(f"Message {message_id}: only {successful_acks + 1}/{write_concern} acks")
+            logger.error(f"Message ID ({message_id}): only {successful_acks + 1}/{write_concern} acks")
             return False
         finally:
             executor.shutdown(wait=False)
