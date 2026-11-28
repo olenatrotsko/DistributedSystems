@@ -1,58 +1,27 @@
-import time
+from concurrent.futures import ThreadPoolExecutor
 
-import pytest
-
-from master.node import MasterNode
-from secondary.node import SecondaryNode
-from shared.storage import MessageStorage
-from tests.fakes import MockedTransport
-
-DELAY_1 = 2
-DELAY_2 = 3
-
-
-def timed(fn, *args):
-    start = time.monotonic()
-    result = fn(*args)
-    return time.monotonic() - start, result
-
-
-@pytest.fixture
-def cluster():
-    transport = MockedTransport()
-    secondary1 = SecondaryNode(MessageStorage(), "secondary-1")
-    secondary2 = SecondaryNode(MessageStorage(), "secondary-2")
-    transport.register("secondary-1", secondary1)
-    transport.register("secondary-2", secondary2)
-    master = MasterNode(transport, ["secondary-1", "secondary-2"], MessageStorage())
-    return master, secondary1, secondary2, transport
+from tests.helpers import wait_until
 
 
 def test_delayed_secondaries(cluster):
-    master, secondary1, secondary2, transport = cluster
+    master, s1, s2, transport = cluster
+    transport.block("secondary-1")
+    transport.block("secondary-2")
 
-    transport.set_delay("secondary-1", DELAY_1)
+    with ThreadPoolExecutor(max_workers=1) as clients:
+        write = clients.submit(master.append_message, "m1", 3)
+        try:
+            assert transport.wait_for_send("secondary-1", 1)
+            assert transport.wait_for_send("secondary-2", 1)
+            assert not write.done()
+            transport.release("secondary-1")
+            assert wait_until(lambda: s1.list_messages() == ["m1"])
+            assert not write.done()
+        finally:
+            transport.release("secondary-1")
+            transport.release("secondary-2")
+        assert write.result(timeout=3)
 
-    elapsed, success = timed(master.append_message, "m1", 3)
-    assert success
-    assert elapsed >= DELAY_1                       # blocked
-    assert master.list_messages() == ["m1"]
-
-    transport.set_delay("secondary-2", DELAY_2)
-
-    elapsed, success = timed(master.append_message, "m2", 3)
-    assert success
-    assert DELAY_2 <= elapsed < DELAY_1 + DELAY_2   # blocked on the slowest, sent in parallel
-    assert master.list_messages() == ["m1", "m2"]
-
-    transport.remove_delay("secondary-1")
-    transport.remove_delay("secondary-2")
-
-    elapsed, success = timed(master.append_message, "m3", 3)
-    assert success
-    assert elapsed < 0.1                            # not blocked
-
-    expected = ["m1", "m2", "m3"]
-    assert master.list_messages() == expected
-    assert secondary1.list_messages() == expected
-    assert secondary2.list_messages() == expected
+    assert master.list_messages() == s1.list_messages() == s2.list_messages() == ["m1"]
+    assert master.append_message("m2", 3)
+    assert master.list_messages() == s1.list_messages() == s2.list_messages() == ["m1", "m2"]
