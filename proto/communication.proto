@@ -4,6 +4,7 @@ package communication;
 
 service NodeService {
     rpc SendMessage (MessageRequest) returns (MessageResponse);
+    rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
 }
 
 enum Status {
@@ -20,4 +21,11 @@ message MessageResponse {
     int32 message_id = 1;
     Status status = 2;
     string error = 3;
+}
+
+message HeartbeatRequest {}
+
+message HeartbeatResponse {
+    bool healthy = 1;
+    string node_id = 2;
 }

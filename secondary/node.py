@@ -25,7 +25,7 @@ class SecondaryNode:
         time.sleep(DELAY)
 
         if message_id < self.expected_id:
-            return Ack(False, f"Message ID ({message_id}) was already delivered")
+            return Ack(True, f"Message ID ({message_id}) was already delivered")
 
         if message_id > self.expected_id:
             self.buffer[message_id] = message

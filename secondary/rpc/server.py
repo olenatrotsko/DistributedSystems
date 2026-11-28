@@ -34,9 +34,15 @@ class NodeService(communication_pb2_grpc.NodeServiceServicer):
             status=communication_pb2.STATUS_SUCCESS,
         )
 
+    def Heartbeat(self, request, context):
+        return communication_pb2.HeartbeatResponse(
+            healthy=True,
+            node_id=self.node_id
+        )
+
 def start_grpc_server(node_id: str, node, port: int = 50051):
     server = grpc.server(
-        futures.ThreadPoolExecutor(max_workers=1)
+        futures.ThreadPoolExecutor(max_workers=10)
     )
 
     communication_pb2_grpc.add_NodeServiceServicer_to_server(

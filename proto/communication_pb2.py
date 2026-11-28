@@ -24,19 +24,23 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19proto/communication.proto\x12\rcommunication\"5\n\x0eMessageRequest\x12\x12\n\nmessage_id\x18\x01 \x01(\x05\x12\x0f\n\x07message\x18\x02 \x01(\t\"[\n\x0fMessageResponse\x12\x12\n\nmessage_id\x18\x01 \x01(\x05\x12%\n\x06status\x18\x02 \x01(\x0e\x32\x15.communication.Status\x12\r\n\x05\x65rror\x18\x03 \x01(\t*.\n\x06Status\x12\x12\n\x0eSTATUS_SUCCESS\x10\x00\x12\x10\n\x0cSTATUS_ERROR\x10\x01\x32[\n\x0bNodeService\x12L\n\x0bSendMessage\x12\x1d.communication.MessageRequest\x1a\x1e.communication.MessageResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x19proto/communication.proto\x12\rcommunication\"5\n\x0eMessageRequest\x12\x12\n\nmessage_id\x18\x01 \x01(\x05\x12\x0f\n\x07message\x18\x02 \x01(\t\"[\n\x0fMessageResponse\x12\x12\n\nmessage_id\x18\x01 \x01(\x05\x12%\n\x06status\x18\x02 \x01(\x0e\x32\x15.communication.Status\x12\r\n\x05\x65rror\x18\x03 \x01(\t\"\x12\n\x10HeartbeatRequest\"5\n\x11HeartbeatResponse\x12\x0f\n\x07healthy\x18\x01 \x01(\x08\x12\x0f\n\x07node_id\x18\x02 \x01(\t*.\n\x06Status\x12\x12\n\x0eSTATUS_SUCCESS\x10\x00\x12\x10\n\x0cSTATUS_ERROR\x10\x01\x32\xab\x01\n\x0bNodeService\x12L\n\x0bSendMessage\x12\x1d.communication.MessageRequest\x1a\x1e.communication.MessageResponse\x12N\n\tHeartbeat\x12\x1f.communication.HeartbeatRequest\x1a .communication.HeartbeatResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'proto.communication_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_STATUS']._serialized_start=192
-  _globals['_STATUS']._serialized_end=238
+  _globals['_STATUS']._serialized_start=267
+  _globals['_STATUS']._serialized_end=313
   _globals['_MESSAGEREQUEST']._serialized_start=44
   _globals['_MESSAGEREQUEST']._serialized_end=97
   _globals['_MESSAGERESPONSE']._serialized_start=99
   _globals['_MESSAGERESPONSE']._serialized_end=190
-  _globals['_NODESERVICE']._serialized_start=240
-  _globals['_NODESERVICE']._serialized_end=331
+  _globals['_HEARTBEATREQUEST']._serialized_start=192
+  _globals['_HEARTBEATREQUEST']._serialized_end=210
+  _globals['_HEARTBEATRESPONSE']._serialized_start=212
+  _globals['_HEARTBEATRESPONSE']._serialized_end=265
+  _globals['_NODESERVICE']._serialized_start=316
+  _globals['_NODESERVICE']._serialized_end=487
 # @@protoc_insertion_point(module_scope)

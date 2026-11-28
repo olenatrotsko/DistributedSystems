@@ -15,7 +15,7 @@ class GrpcTransport:
             response = self._grpc.send_message(node_id, message_id, message)
         except grpc.RpcError as exc:
             reason = exc.details() or str(exc)
-            logger.error(f"gRPC communication with node ({node_id}) failed: {reason}")
+            logger.error(f"Message delivery to node ({node_id}) failed: {reason}")
             return Ack(False, reason)
 
         if response.status == communication_pb2.STATUS_SUCCESS:
@@ -24,3 +24,17 @@ class GrpcTransport:
 
         logger.error(f"Node ({node_id}) rejected the message: {response.error}")
         return Ack(False, response.message_id)
+
+    def heartbeat(self, node_id) -> bool:
+        logger.info(f"Heartbeat to node ({node_id})")
+        try:
+            response = self._grpc.send_heartbeat(node_id)
+        except grpc.RpcError as exc:
+            reason = exc.details() or str(exc)
+            logger.error(f"Heartbeat to node ({node_id}) failed: {reason}")
+            return False
+
+        if response.healthy:
+            return True
+
+        return False
